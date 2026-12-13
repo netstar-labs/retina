@@ -1,0 +1,127 @@
+{
+  "$schema": "https://raw.githubusercontent.com/grassclaw/markframe/main/spec.schema.json",
+  "extends": "../theme.json",
+  "attribution": false,
+  "divider": true,
+  "hero": {
+    "wordmark": "retina",
+    "eyebrow": "NETSTAR LABS  ·  VISUAL FINGERPRINTING",
+    "headline": [
+      "Hash logos & favicons,",
+      "catch visual clones."
+    ],
+    "headline_second_accent": "cyan",
+    "subtitle": "Perceptual PHash/DHash/AHash, pure-Go ICO/BMP decoders, and Shodan-compatible Favicon hashes with zero deps and no CGO.",
+    "chips": [
+      { "label": "Go 1.24+", "accent": "cyan" },
+      { "label": "0 Deps · 0 CGO", "accent": "teal" },
+      { "label": "PHash + Shodan", "accent": "blue" },
+      { "label": "Apache-2.0", "accent": "violet" }
+    ],
+    "schematic": {
+      "title": "VISUAL AXIS",
+      "left": { "title": "BYTES", "sub": "PNG/ICO" },
+      "center": { "title": "DECODE", "sub1": "bomb-guarded", "sub2": "white alpha" },
+      "right": { "title": "HASH", "sub": "64b / 32b" },
+      "status": "4,737/4,756 wild .ico files decoded",
+      "status_accent": "teal"
+    }
+  },
+  "nav": [
+    { "label": "Two Fingerprints", "url": "#two-fingerprints-two-questions", "accent": "cyan" },
+    { "label": "Real Favicons", "url": "#reading-real-favicons", "accent": "blue" },
+    { "label": "Quick Start", "url": "#quick-start", "accent": "teal" },
+    { "label": "Documentation", "url": "#documentation", "accent": "violet" },
+    { "label": "Layout", "url": "#layout", "accent": "amber" }
+  ],
+  "cards": [
+    {
+      "eyebrow": "PERCEPTUAL + EXACT  ·  SHODAN",
+      "title": "PHash, DHash, AHash & Favicon",
+      "accent": "cyan",
+      "url": "#two-fingerprints-two-questions",
+      "lines": "Match resized or re-compressed brand clones with DCT PHash, or pivot straight into Shodan via MurmurHash3 Favicon.",
+      "footer": "RETINA.GO + FAVICON.GO"
+    },
+    {
+      "eyebrow": "HOSTILE-INPUT SAFE  ·  NO CGO",
+      "title": "Pure-Go ICO & BMP Decoders",
+      "accent": "teal",
+      "url": "#reading-real-favicons",
+      "lines": "Sniffs format from bytes, guards MaxPixels headers, composites alpha over white, and parses 1-32bpp DIBs cleanly.",
+      "footer": "ICO.GO  ·  FUZZED & VERIFIED"
+    }
+  ],
+  "blocks": {
+    "sec-two": {
+      "type": "section",
+      "variant": "monograph",
+      "level": 2,
+      "anchor": "two-fingerprints-two-questions",
+      "index": "01",
+      "eyebrow": "PERCEPTUAL VS EXACT-CONTENT",
+      "title": "Two Fingerprints, Two Questions",
+      "meta": "DCT PHASH · SHODAN MURMUR3",
+      "accent": "cyan"
+    },
+    "retina-kinds": {
+      "type": "table",
+      "variant": "booktabs",
+      "caption": "TABLE 1 — PERCEPTUAL SIMILARITY VS EXACT-CONTENT FAVICON PIVOTING",
+      "copy_fallback": true,
+      "columns": [
+        { "label": "Question", "style": "sans" },
+        { "label": "Function(s)", "style": "mono" },
+        { "label": "Kind", "style": "dim" }
+      ],
+      "rows": [
+        ["Does this look like the brand?", "PHash · DHash · AHash + Distance", "perceptual (scale/edit robust)"],
+        ["Who else serves this icon?", "Favicon", "exact (Shodan http.favicon.hash)"]
+      ]
+    },
+    "sec-favicons": {
+      "type": "section",
+      "variant": "monograph",
+      "level": 2,
+      "anchor": "reading-real-favicons",
+      "index": "02",
+      "eyebrow": "BYTE SNIFFING & ALPHA COMPOSITING",
+      "title": "Reading Real Favicons",
+      "meta": "PNG · JPEG · GIF · ICO · BMP",
+      "accent": "blue"
+    },
+    "sec-quickstart": {
+      "type": "section",
+      "variant": "monograph",
+      "level": 2,
+      "anchor": "quick-start",
+      "index": "03",
+      "eyebrow": "GO LIBRARY & CLI",
+      "title": "Quick Start",
+      "meta": "APP/RETINA · HASH · FAVICON",
+      "accent": "teal"
+    },
+    "sec-docs": {
+      "type": "section",
+      "variant": "monograph",
+      "level": 2,
+      "anchor": "documentation",
+      "index": "04",
+      "eyebrow": "GUIDES & EXAMPLES",
+      "title": "Documentation",
+      "meta": "DOCS/ + EXAMPLE/",
+      "accent": "violet"
+    },
+    "sec-layout": {
+      "type": "section",
+      "variant": "monograph",
+      "level": 2,
+      "anchor": "layout",
+      "index": "05",
+      "eyebrow": "SOURCE MAP",
+      "title": "Layout",
+      "meta": "RETINA · ICO · FAVICON · CLI",
+      "accent": "amber"
+    }
+  }
+}

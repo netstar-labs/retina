@@ -1,4 +1,23 @@
-# retina
+<!-- markframe:start -->
+<p align="center">
+  <picture><source media="(prefers-color-scheme: dark)" srcset="./brand/readme/hero.svg"/><source media="(prefers-color-scheme: light)" srcset="./brand/readme/hero-light.svg"/><img src="./brand/readme/hero.svg" width="100%" alt="retina -- Hash logos &amp; favicons, catch visual clones."/></picture>
+</p>
+
+<p align="center">
+  <a href="#two-fingerprints-two-questions"><picture><source media="(prefers-color-scheme: dark)" srcset="./brand/readme/nav-two-fingerprints.svg"/><source media="(prefers-color-scheme: light)" srcset="./brand/readme/nav-two-fingerprints-light.svg"/><img src="./brand/readme/nav-two-fingerprints.svg" alt="Two Fingerprints"/></picture></a>&nbsp;
+  <a href="#reading-real-favicons"><picture><source media="(prefers-color-scheme: dark)" srcset="./brand/readme/nav-real-favicons.svg"/><source media="(prefers-color-scheme: light)" srcset="./brand/readme/nav-real-favicons-light.svg"/><img src="./brand/readme/nav-real-favicons.svg" alt="Real Favicons"/></picture></a>&nbsp;
+  <a href="#quick-start"><picture><source media="(prefers-color-scheme: dark)" srcset="./brand/readme/nav-quick-start.svg"/><source media="(prefers-color-scheme: light)" srcset="./brand/readme/nav-quick-start-light.svg"/><img src="./brand/readme/nav-quick-start.svg" alt="Quick Start"/></picture></a>&nbsp;
+  <a href="#documentation"><picture><source media="(prefers-color-scheme: dark)" srcset="./brand/readme/nav-documentation.svg"/><source media="(prefers-color-scheme: light)" srcset="./brand/readme/nav-documentation-light.svg"/><img src="./brand/readme/nav-documentation.svg" alt="Documentation"/></picture></a>&nbsp;
+  <a href="#layout"><picture><source media="(prefers-color-scheme: dark)" srcset="./brand/readme/nav-layout.svg"/><source media="(prefers-color-scheme: light)" srcset="./brand/readme/nav-layout-light.svg"/><img src="./brand/readme/nav-layout.svg" alt="Layout"/></picture></a>
+</p>
+
+<p align="center">
+  <a href="#two-fingerprints-two-questions"><picture><source media="(prefers-color-scheme: dark)" srcset="./brand/readme/card-phash-dhash-ahash-favicon.svg"/><source media="(prefers-color-scheme: light)" srcset="./brand/readme/card-phash-dhash-ahash-favicon-light.svg"/><img src="./brand/readme/card-phash-dhash-ahash-favicon.svg" width="48.8%" alt="PHash, DHash, AHash &amp; Favicon"/></picture></a>&nbsp;
+  <a href="#reading-real-favicons"><picture><source media="(prefers-color-scheme: dark)" srcset="./brand/readme/card-pure-go-ico-bmp-decoders.svg"/><source media="(prefers-color-scheme: light)" srcset="./brand/readme/card-pure-go-ico-bmp-decoders-light.svg"/><img src="./brand/readme/card-pure-go-ico-bmp-decoders.svg" width="48.8%" alt="Pure-Go ICO &amp; BMP Decoders"/></picture></a>
+</p>
+
+---
+<!-- markframe:end -->
 
 Visual fingerprinting for Go — **hash a brand's logo or favicon so a phishing page
 that clones the pixels gives itself away, even when the domain and text do not**. Pure
@@ -14,19 +33,42 @@ retina.Distance(h, brandPHash)        // small ⇒ looks like the brand
 retina.Favicon(iconBytes)             // Shodan-compatible favicon hash (int32)
 ```
 
-## Two fingerprints, two questions
+<!-- markframe:block:sec-two:start -->
+<a id="two-fingerprints-two-questions"></a>
+<p align="center">
+  <picture><source media="(prefers-color-scheme: dark)" srcset="./brand/readme/section-sec-two.svg"/><source media="(prefers-color-scheme: light)" srcset="./brand/readme/section-sec-two-light.svg"/><img src="./brand/readme/section-sec-two.svg" width="100%" alt="01 -- Two Fingerprints, Two Questions"/></picture>
+</p>
+<!-- markframe:block:sec-two:end -->
+
+<!-- markframe:block:retina-kinds:start -->
+<p align="center">
+  <picture><source media="(prefers-color-scheme: dark)" srcset="./brand/readme/table-retina-kinds.svg"/><source media="(prefers-color-scheme: light)" srcset="./brand/readme/table-retina-kinds-light.svg"/><img src="./brand/readme/table-retina-kinds.svg" width="100%" alt="TABLE 1 — PERCEPTUAL SIMILARITY VS EXACT-CONTENT FAVICON PIVOTING"/></picture>
+</p>
+
+<details>
+<summary>Copy as Markdown</summary>
 
 | Question | Function(s) | Kind |
-|---|---|---|
-| *Does this look like the brand?* | `PHash` (DCT) · `DHash` (gradient) · `AHash` (average) + `Distance` | perceptual — robust to scale, re-compression, minor edits |
-| *Who else serves this exact icon?* | `Favicon` | exact-content — the Shodan `http.favicon.hash` |
+| :--- | :--- | :--- |
+| Does this look like the brand? | `PHash · DHash · AHash + Distance` | `perceptual (scale/edit robust)` |
+| Who else serves this icon? | `Favicon` | `exact (Shodan http.favicon.hash)` |
+
+<sub>TABLE 1 — PERCEPTUAL SIMILARITY VS EXACT-CONTENT FAVICON PIVOTING</sub>
+
+</details>
+<!-- markframe:block:retina-kinds:end -->
 
 `PHash` is the most robust (brightness-invariant, DCT low-frequency); `AHash` the
 cheapest coarse pre-filter; `DHash` keys on gradients. `Favicon` matches Shodan/Censys
 exactly, so a hit **pivots straight into a Shodan search** for every host reusing the
 icon.
 
-## Reading real favicons
+<!-- markframe:block:sec-favicons:start -->
+<a id="reading-real-favicons"></a>
+<p align="center">
+  <picture><source media="(prefers-color-scheme: dark)" srcset="./brand/readme/section-sec-favicons.svg"/><source media="(prefers-color-scheme: light)" srcset="./brand/readme/section-sec-favicons-light.svg"/><img src="./brand/readme/section-sec-favicons.svg" width="100%" alt="02 -- Reading Real Favicons"/></picture>
+</p>
+<!-- markframe:block:sec-favicons:end -->
 
 `Decode` takes the format from the **bytes, not the filename** — a `favicon.ico` in the
 wild is as often a PNG, a GIF, or a bare BMP as an actual icon. **ICO and BMP are decoded
@@ -52,7 +94,12 @@ brand's, or a favicon hash that Shodan shows on a hundred other hosts. Pairs wit
 `ditto` (text near-duplicate) for full page-clone detection, and feeds a visual signal
 to `mirage`.
 
-## Quick start
+<!-- markframe:block:sec-quickstart:start -->
+<a id="quick-start"></a>
+<p align="center">
+  <picture><source media="(prefers-color-scheme: dark)" srcset="./brand/readme/section-sec-quickstart.svg"/><source media="(prefers-color-scheme: light)" srcset="./brand/readme/section-sec-quickstart-light.svg"/><img src="./brand/readme/section-sec-quickstart.svg" width="100%" alt="03 -- Quick Start"/></picture>
+</p>
+<!-- markframe:block:sec-quickstart:end -->
 
 ```go
 // Match a candidate logo against a brand asset:
@@ -72,7 +119,12 @@ go run ./app/retina favicon favicon.ico            # file⇥shodan-hash
 go run ./app/retina distance 30ba31cfceba3038 323233cdcc3233ce   # bit distance
 ```
 
-## Documentation
+<!-- markframe:block:sec-docs:start -->
+<a id="documentation"></a>
+<p align="center">
+  <picture><source media="(prefers-color-scheme: dark)" srcset="./brand/readme/section-sec-docs.svg"/><source media="(prefers-color-scheme: light)" srcset="./brand/readme/section-sec-docs-light.svg"/><img src="./brand/readme/section-sec-docs.svg" width="100%" alt="04 -- Documentation"/></picture>
+</p>
+<!-- markframe:block:sec-docs:end -->
 
 - **Start here** — [docs/introduction.md](docs/introduction.md) ·
   [docs/executive-summary.md](docs/executive-summary.md)
@@ -80,7 +132,12 @@ go run ./app/retina distance 30ba31cfceba3038 323233cdcc3233ce   # bit distance
 - **Operations** — [docs/userguide.md](docs/userguide.md)
 - **Examples** — [example/README.md](example/README.md)
 
-## Layout
+<!-- markframe:block:sec-layout:start -->
+<a id="layout"></a>
+<p align="center">
+  <picture><source media="(prefers-color-scheme: dark)" srcset="./brand/readme/section-sec-layout.svg"/><source media="(prefers-color-scheme: light)" srcset="./brand/readme/section-sec-layout-light.svg"/><img src="./brand/readme/section-sec-layout.svg" width="100%" alt="05 -- Layout"/></picture>
+</p>
+<!-- markframe:block:sec-layout:end -->
 
 | File | Purpose |
 |---|---|
@@ -107,3 +164,11 @@ go run ./app/retina distance 30ba31cfceba3038 323233cdcc3233ce   # bit distance
 - **Scope.** Fingerprinting only — retina does not fetch pages or screenshots (a
   `worker`/consumer job), do OCR, or run logo-detection ML. See
   [docs/architecture.md](docs/architecture.md) § "Deliberately out".
+
+---
+
+<div align="center">
+
+<sub>Visual modules rendered with [markframe](https://github.com/grassclaw/markframe)</sub>
+
+</div>
